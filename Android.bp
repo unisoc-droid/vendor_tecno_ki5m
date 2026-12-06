@@ -1,0 +1,55 @@
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+// Keep this namespace scoped to KI5m so the paired prebuilt cannot shadow
+// the same upstream module on other products that parse the same tree.
+soong_namespace {
+}
+
+cc_prebuilt_library_shared {
+    name: "libpowerhal_cli_ki5m",
+    stem: "libpowerhal_cli",
+    vendor: true,
+    srcs: ["proprietary/vendor/lib64/libpowerhal_cli.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor_unisoc_power_v1_ndk_ki5m",
+    stem: "vendor.unisoc.hardware.power-V1-ndk_platform",
+    vendor: true,
+    srcs: ["proprietary/vendor/lib64/vendor.unisoc.hardware.power-V1-ndk_platform.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libsl_fp_impl_ki5m",
+    stem: "libsl_fp_impl",
+    vendor: true,
+    srcs: ["proprietary/vendor/lib64/libsl_fp_impl.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "fingerprint_silead_default_ki5m",
+    stem: "fingerprint.silead.default",
+    vendor: true,
+    relative_install_path: "hw",
+    srcs: ["proprietary/vendor/lib64/hw/fingerprint.silead.default.so"],
+    shared_libs: ["libsl_fp_impl_ki5m"],
+}
+
+// Same logical name as the upstream HIDL 2.1 service so the prebuilt pairs
+// with it; prefer selects the stock binary without disabling ELF checks.
+// The init file and VINTF fragment use unique basenames because Soong emits
+// standalone install recipes for the upstream module's original files too.
+cc_prebuilt_binary {
+    name: "android.hardware.biometrics.fingerprint@2.1-service",
+    prefer: true,
+    vendor: true,
+    relative_install_path: "hw",
+    srcs: ["proprietary/vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service"],
+    shared_libs: [
+        "libpowerhal_cli_ki5m",
+        "vendor_unisoc_power_v1_ndk_ki5m",
+    ],
+    init_rc: ["vendor.fps_hal.ki5m.rc"],
+    vintf_fragments: ["android.hardware.biometrics.fingerprint@2.1-service.ki5m.xml"],
+}

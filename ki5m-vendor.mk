@@ -9,9 +9,18 @@
 # Device/common configs own fstab, media, NFC and the selected audio policy.
 # Mainline wireless-regdb supplies regulatory.db and its .p7s together.
 # The default-aidl audio profile uses its own services and init rules.
+# The fingerprint service is installed by a KI5m-scoped prebuilt module.
 # Stock ELF blobs are copied as-is for the bringup test build.
-# shortcut: convert to cc_prebuilt_* modules before shipping a release.
+# shortcut: convert remaining copied ELF files to cc_prebuilt_* modules before shipping a release.
 #
+
+# KI5m-only namespace for paired fingerprint prebuilt modules.
+PRODUCT_SOONG_NAMESPACES += vendor/tecno/ki5m
+
+PRODUCT_PACKAGES += \
+    android.hardware.biometrics.fingerprint@2.1-service \
+    fingerprint_silead_default_ki5m
+
 PRODUCT_COPY_FILES += \
     vendor/tecno/ki5m/proprietary/vendor/firmware/wcnmodem.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/wcnmodem.bin \
     vendor/tecno/ki5m/proprietary/vendor/firmware/gnssmodem.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/gnssmodem.bin \
@@ -121,7 +130,6 @@ PRODUCT_COPY_FILES += \
     vendor/tecno/ki5m/proprietary/vendor/lib64/libsprdfdr.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsprdfdr.so \
     vendor/tecno/ki5m/proprietary/vendor/lib64/libsprdfd_hw.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsprdfd_hw.so \
     vendor/tecno/ki5m/proprietary/vendor/lib64/libsprdfdradapter.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsprdfdradapter.so \
-    vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.biometrics.fingerprint@2.1-service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.bluetooth@1.1-service.unisoc:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.bluetooth@1.1-service.unisoc \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.camera.provider@2.4-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.camera.provider@2.4-service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.cas@1.2-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.cas@1.2-service \
@@ -186,7 +194,6 @@ PRODUCT_COPY_FILES += \
     vendor/tecno/ki5m/proprietary/vendor/bin/factorytest:$(TARGET_COPY_OUT_VENDOR)/bin/factorytest \
     vendor/tecno/ki5m/proprietary/vendor/bin/phasecheckserver:$(TARGET_COPY_OUT_VENDOR)/bin/phasecheckserver \
     vendor/tecno/ki5m/proprietary/vendor/bin/srtd:$(TARGET_COPY_OUT_VENDOR)/bin/srtd \
-    vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.bluetooth@1.1-service.unisoc.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.bluetooth@1.1-service.unisoc.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.camera.provider@2.4-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.camera.provider@2.4-service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.cas@1.2-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.cas@1.2-service.rc \
