@@ -7,6 +7,9 @@
 # Base kernel/partition/filesystem settings live in the common and SoC layers;
 # only device-specific overrides belong here.
 
+# shortcut: stock ELF files use PRODUCT_COPY_FILES until proper prebuilt modules are integrated.
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+
 # AVB: vblmeta chains (test keys, bringup)
 BOARD_AVB_VBMETA_SYSTEM := system system_ext product
 BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
