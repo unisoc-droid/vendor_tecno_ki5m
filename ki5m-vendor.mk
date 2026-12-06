@@ -14,6 +14,9 @@
 # The NXP NFC stack is installed by KI5m-scoped prebuilt modules.
 # The fingerprint service is installed by a KI5m-scoped prebuilt module.
 # Sensors use paired stock prebuilts and reconstructed ARM64 config/fusion libraries.
+# The legacy Wi-Fi profile supplies source hostapd/supplicant and their init.
+# Platform vndservicemanager supplies the vendor Binder manager and its init.
+# CAS 1.2 and its ClearKey plugin are built from source for the selected ABI.
 # Stock ELF blobs are copied as-is for the bringup test build.
 # shortcut: convert remaining copied ELF files to cc_prebuilt_* modules before shipping a release.
 #
@@ -22,6 +25,7 @@
 PRODUCT_SOONG_NAMESPACES += vendor/tecno/ki5m
 
 PRODUCT_PACKAGES += \
+    vndservicemanager \
     android.hardware.sensors@1.0-service \
     android.hardware.sensors@1.0-impl \
     sensors.ums9230 \
@@ -31,6 +35,7 @@ PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint@2.1-service \
     fingerprint_silead_default_ki5m \
     android.hardware.cas@1.2-service \
+    libclearkeycasplugin \
     nfc_nci_nxp \
     ese_spi_nxp \
     ese_client.ki5m \
@@ -161,9 +166,7 @@ PRODUCT_COPY_FILES += \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.security.keymint@1.0-unisoc.service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.security.keymint@1.0-unisoc.service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.usb@1.1-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.usb@1.1-service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.wifi@1.0-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.wifi@1.0-service \
-    vendor/tecno/ki5m/proprietary/vendor/bin/hw/hostapd:$(TARGET_COPY_OUT_VENDOR)/bin/hw/hostapd \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/urild:$(TARGET_COPY_OUT_VENDOR)/bin/hw/urild \
-    vendor/tecno/ki5m/proprietary/vendor/bin/hw/wpa_supplicant:$(TARGET_COPY_OUT_VENDOR)/bin/hw/wpa_supplicant \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/vendor.silead.hardware.fingerprintext@1.0-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/vendor.silead.hardware.fingerprintext@1.0-service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/vendor.sprd.hardware.ai_engine@1.0-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/vendor.sprd.hardware.ai_engine@1.0-service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/vendor.sprd.hardware.algoservice@1.0-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/vendor.sprd.hardware.algoservice@1.0-service \
@@ -192,7 +195,6 @@ PRODUCT_COPY_FILES += \
     vendor/tecno/ki5m/proprietary/vendor/bin/modem_ctrl_dbg:$(TARGET_COPY_OUT_VENDOR)/bin/modem_ctrl_dbg \
     vendor/tecno/ki5m/proprietary/vendor/bin/slogmodem_vendor:$(TARGET_COPY_OUT_VENDOR)/bin/slogmodem_vendor \
     vendor/tecno/ki5m/proprietary/vendor/bin/thermald:$(TARGET_COPY_OUT_VENDOR)/bin/thermald \
-    vendor/tecno/ki5m/proprietary/vendor/bin/vndservicemanager:$(TARGET_COPY_OUT_VENDOR)/bin/vndservicemanager \
     vendor/tecno/ki5m/proprietary/vendor/bin/dcxsrv:$(TARGET_COPY_OUT_VENDOR)/bin/dcxsrv \
     vendor/tecno/ki5m/proprietary/vendor/bin/cp_diskserver:$(TARGET_COPY_OUT_VENDOR)/bin/cp_diskserver \
     vendor/tecno/ki5m/proprietary/vendor/bin/cp_dump_dbg:$(TARGET_COPY_OUT_VENDOR)/bin/cp_dump_dbg \
@@ -220,7 +222,6 @@ PRODUCT_COPY_FILES += \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.security.keymint@1.0-unisoc.service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.security.keymint@1.0-unisoc.service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.usb@1.1-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.usb@1.1-service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.wifi@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.wifi@1.0-service.rc \
-    vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.wifi.supplicant-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.wifi.supplicant-service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/connmgr.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/connmgr.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/cp_diskserver.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/cp_diskserver.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/dcxsrv.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dcxsrv.rc \
@@ -255,7 +256,6 @@ PRODUCT_COPY_FILES += \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/vendor.sprd.hardware.wcn@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.sprd.hardware.wcn@1.0-service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/wcn.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/wcn.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/tsupplicant.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/tsupplicant.rc \
-    vendor/tecno/ki5m/proprietary/vendor/etc/init/hostapd.android.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hostapd.android.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/vibrator.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vibrator.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/lights.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/lights.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/memtrack.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/memtrack.rc \
@@ -278,5 +278,6 @@ PRODUCT_COPY_FILES += \
     vendor/tecno/ki5m/proprietary/vendor/etc/audio/sku_sprd/primary_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_sprd/primary_audio_policy_configuration.xml \
     vendor/tecno/ki5m/proprietary/vendor/etc/audio/sku_sprd/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_sprd/r_submix_audio_policy_configuration.xml \
     vendor/tecno/ki5m/proprietary/vendor/etc/audio/sku_sprd/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_sprd/usb_audio_policy_configuration.xml \
+    vendor/tecno/ki5m/proprietary/vendor/etc/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
     vendor/tecno/ki5m/proprietary/vendor/etc/thermal.conf:$(TARGET_COPY_OUT_VENDOR)/etc/thermal.conf \
     vendor/tecno/ki5m/proprietary/vendor/etc/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt
