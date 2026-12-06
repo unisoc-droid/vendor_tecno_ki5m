@@ -28,8 +28,8 @@ PRODUCT_PACKAGES += \
     ese_spi_nxp \
     ese_client.ki5m \
     hal_libnfc \
-    vendor.nxp.nxpnfc@2.0 \
-    vendor.nxp.nxpese@1.0 \
+    vendor.nxp.nxpnfc@2.0.vendor \
+    vendor.nxp.nxpese@1.0.vendor \
     vendor.nxp.nxpnfclegacy@1.0.ki5m \
     vendor.nxp.eventprocessor@1.0.ki5m \
     android.hardware.nfc@1.2-service

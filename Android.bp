@@ -175,10 +175,11 @@ cc_prebuilt_library_shared {
     stl: "none",
 }
 
+// Match the partition metadata of the generated HIDL source libraries.
 cc_prebuilt_library_shared {
     name: "vendor.nxp.nxpnfc@2.0",
     prefer: true,
-    vendor: true,
+    vendor_available: true,
     compile_multilib: "64",
     srcs: ["proprietary/vendor/lib64/vendor.nxp.nxpnfc@2.0.so"],
     shared_libs: [
@@ -194,7 +195,7 @@ cc_prebuilt_library_shared {
 cc_prebuilt_library_shared {
     name: "vendor.nxp.nxpese@1.0",
     prefer: true,
-    vendor: true,
+    vendor_available: true,
     compile_multilib: "64",
     srcs: ["proprietary/vendor/lib64/vendor.nxp.nxpese@1.0.so"],
     shared_libs: [
