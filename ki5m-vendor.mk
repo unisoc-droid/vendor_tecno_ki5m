@@ -11,6 +11,7 @@
 # The default-aidl audio profile uses its own services and init rules.
 # The bringup drmfb-composer profile supplies composer, init and VINTF.
 # The default-aidl health profile supplies health, recovery and charger.
+# The NXP NFC stack is installed by KI5m-scoped prebuilt modules.
 # The fingerprint service is installed by a KI5m-scoped prebuilt module.
 # Stock ELF blobs are copied as-is for the bringup test build.
 # shortcut: convert remaining copied ELF files to cc_prebuilt_* modules before shipping a release.
@@ -22,7 +23,16 @@ PRODUCT_SOONG_NAMESPACES += vendor/tecno/ki5m
 PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint@2.1-service \
     fingerprint_silead_default_ki5m \
-    android.hardware.cas@1.2-service
+    android.hardware.cas@1.2-service \
+    nfc_nci_nxp \
+    ese_spi_nxp \
+    ese_client.ki5m \
+    hal_libnfc \
+    vendor.nxp.nxpnfc@2.0 \
+    vendor.nxp.nxpese@1.0 \
+    vendor.nxp.nxpnfclegacy@1.0.ki5m \
+    vendor.nxp.eventprocessor@1.0.ki5m \
+    android.hardware.nfc@1.2-service
 
 PRODUCT_COPY_FILES += \
     vendor/tecno/ki5m/proprietary/vendor/firmware/wcnmodem.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/wcnmodem.bin \
@@ -141,7 +151,6 @@ PRODUCT_COPY_FILES += \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.graphics.allocator@4.0-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.graphics.allocator@4.0-service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.media.c2@1.1-unisoc-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.media.c2@1.1-unisoc-service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.media.omx@1.0-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.media.omx@1.0-service \
-    vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.nfc@1.2-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.nfc@1.2-service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.security.keymint@1.0-unisoc.service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.security.keymint@1.0-unisoc.service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.sensors@1.0-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.sensors@1.0-service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.usb@1.1-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.usb@1.1-service \
@@ -202,7 +211,6 @@ PRODUCT_COPY_FILES += \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.graphics.allocator@4.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.graphics.allocator@4.0-service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.media.c2@1.1-unisoc-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.media.c2@1.1-unisoc-service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.media.omx@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.media.omx@1.0-service.rc \
-    vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.nfc@1.2-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.nfc@1.2-service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.security.keymint@1.0-unisoc.service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.security.keymint@1.0-unisoc.service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.sensors@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.sensors@1.0-service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.usb@1.1-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.usb@1.1-service.rc \
