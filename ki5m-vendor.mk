@@ -13,14 +13,21 @@
 # The default-aidl health profile supplies health, recovery and charger.
 # The NXP NFC stack is installed by KI5m-scoped prebuilt modules.
 # The fingerprint service is installed by a KI5m-scoped prebuilt module.
+# Sensors use paired stock prebuilts and reconstructed ARM64 config/fusion libraries.
 # Stock ELF blobs are copied as-is for the bringup test build.
 # shortcut: convert remaining copied ELF files to cc_prebuilt_* modules before shipping a release.
 #
 
-# KI5m-only namespace for paired fingerprint prebuilt modules.
+# KI5m-only namespace for paired prebuilt modules.
 PRODUCT_SOONG_NAMESPACES += vendor/tecno/ki5m
 
 PRODUCT_PACKAGES += \
+    android.hardware.sensors@1.0-service \
+    android.hardware.sensors@1.0-impl \
+    sensors.ums9230 \
+    libsensorsdrvcfg.ki5m_reconstructed \
+    libsensorlistcfg.ki5m_reconstructed \
+    MemsicAlgo.ki5m_reconstructed \
     android.hardware.biometrics.fingerprint@2.1-service \
     fingerprint_silead_default_ki5m \
     android.hardware.cas@1.2-service \
@@ -152,7 +159,6 @@ PRODUCT_COPY_FILES += \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.media.c2@1.1-unisoc-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.media.c2@1.1-unisoc-service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.media.omx@1.0-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.media.omx@1.0-service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.security.keymint@1.0-unisoc.service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.security.keymint@1.0-unisoc.service \
-    vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.sensors@1.0-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.sensors@1.0-service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.usb@1.1-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.usb@1.1-service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/android.hardware.wifi@1.0-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.wifi@1.0-service \
     vendor/tecno/ki5m/proprietary/vendor/bin/hw/hostapd:$(TARGET_COPY_OUT_VENDOR)/bin/hw/hostapd \
@@ -212,7 +218,6 @@ PRODUCT_COPY_FILES += \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.media.c2@1.1-unisoc-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.media.c2@1.1-unisoc-service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.media.omx@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.media.omx@1.0-service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.security.keymint@1.0-unisoc.service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.security.keymint@1.0-unisoc.service.rc \
-    vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.sensors@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.sensors@1.0-service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.usb@1.1-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.usb@1.1-service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.wifi@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.wifi@1.0-service.rc \
     vendor/tecno/ki5m/proprietary/vendor/etc/init/android.hardware.wifi.supplicant-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.wifi.supplicant-service.rc \
