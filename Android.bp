@@ -82,6 +82,7 @@ cc_prebuilt_library_shared {
     name: "nfc_nci_nxp",
     prefer: true,
     vendor: true,
+    compile_multilib: "64",
     srcs: ["proprietary/vendor/lib64/nfc_nci_nxp.so"],
     shared_libs: [
         "libbase",
@@ -105,13 +106,13 @@ cc_prebuilt_library_shared {
         "libc++",
     ],
     stl: "none",
-    system_shared_libs: [],
 }
 
 cc_prebuilt_library_shared {
     name: "ese_spi_nxp",
     prefer: true,
     vendor: true,
+    compile_multilib: "64",
     srcs: ["proprietary/vendor/lib64/ese_spi_nxp.so"],
     shared_libs: [
         "android.hardware.nfc@1.0",
@@ -130,13 +131,13 @@ cc_prebuilt_library_shared {
         "libc++",
     ],
     stl: "none",
-    system_shared_libs: [],
 }
 
 cc_prebuilt_library_shared {
     name: "ese_client.ki5m",
     stem: "ese_client",
     vendor: true,
+    compile_multilib: "64",
     srcs: ["proprietary/vendor/lib64/ese_client.so"],
     shared_libs: [
         "libbase",
@@ -148,13 +149,13 @@ cc_prebuilt_library_shared {
         "libc++",
     ],
     stl: "none",
-    system_shared_libs: [],
 }
 
 cc_prebuilt_library_shared {
     name: "hal_libnfc",
     prefer: true,
     vendor: true,
+    compile_multilib: "64",
     srcs: ["proprietary/vendor/lib64/hal_libnfc.so"],
     shared_libs: [
         "liblog",
@@ -172,13 +173,13 @@ cc_prebuilt_library_shared {
         "libc++",
     ],
     stl: "none",
-    system_shared_libs: [],
 }
 
 cc_prebuilt_library_shared {
     name: "vendor.nxp.nxpnfc@2.0",
     prefer: true,
     vendor: true,
+    compile_multilib: "64",
     srcs: ["proprietary/vendor/lib64/vendor.nxp.nxpnfc@2.0.so"],
     shared_libs: [
         "libhidlbase",
@@ -188,13 +189,13 @@ cc_prebuilt_library_shared {
         "libc++",
     ],
     stl: "none",
-    system_shared_libs: [],
 }
 
 cc_prebuilt_library_shared {
     name: "vendor.nxp.nxpese@1.0",
     prefer: true,
     vendor: true,
+    compile_multilib: "64",
     srcs: ["proprietary/vendor/lib64/vendor.nxp.nxpese@1.0.so"],
     shared_libs: [
         "libhidlbase",
@@ -204,13 +205,13 @@ cc_prebuilt_library_shared {
         "libc++",
     ],
     stl: "none",
-    system_shared_libs: [],
 }
 
 cc_prebuilt_library_shared {
     name: "vendor.nxp.nxpnfclegacy@1.0.ki5m",
     stem: "vendor.nxp.nxpnfclegacy@1.0",
     vendor: true,
+    compile_multilib: "64",
     srcs: ["proprietary/vendor/lib64/vendor.nxp.nxpnfclegacy@1.0.so"],
     shared_libs: [
         "libhidlbase",
@@ -220,13 +221,13 @@ cc_prebuilt_library_shared {
         "libc++",
     ],
     stl: "none",
-    system_shared_libs: [],
 }
 
 cc_prebuilt_library_shared {
     name: "vendor.nxp.eventprocessor@1.0.ki5m",
     stem: "vendor.nxp.eventprocessor@1.0",
     vendor: true,
+    compile_multilib: "64",
     srcs: ["proprietary/vendor/lib64/vendor.nxp.eventprocessor@1.0.so"],
     shared_libs: [
         "libhidlbase",
@@ -236,13 +237,13 @@ cc_prebuilt_library_shared {
         "libc++",
     ],
     stl: "none",
-    system_shared_libs: [],
 }
 
 cc_prebuilt_binary {
     name: "android.hardware.nfc@1.2-service",
     prefer: true,
     vendor: true,
+    compile_multilib: "64",
     relative_install_path: "hw",
     srcs: ["proprietary/vendor/bin/hw/android.hardware.nfc@1.2-service"],
     shared_libs: [
@@ -266,7 +267,6 @@ cc_prebuilt_binary {
         "libc++",
     ],
     stl: "none",
-    system_shared_libs: [],
     init_rc: ["vendor.nfc-hal-1-2.ki5m.rc"],
     vintf_fragments: ["android.hardware.nfc@1.2-service.ki5m.xml"],
 }
