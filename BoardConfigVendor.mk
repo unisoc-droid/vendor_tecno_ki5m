@@ -7,6 +7,9 @@
 # Base kernel/partition/filesystem settings live in the common and SoC layers;
 # only device-specific overrides belong here.
 
+# Stock power clients require the legacy AIDL ndk_platform SONAME.
+NEED_AIDL_NDK_PLATFORM_BACKEND := true
+
 # shortcut: stock ELF files use PRODUCT_COPY_FILES until proper prebuilt modules are integrated.
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
