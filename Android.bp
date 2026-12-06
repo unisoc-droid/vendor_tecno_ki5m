@@ -76,6 +76,34 @@ cc_prebuilt_library_shared {
 // with it; prefer selects the stock binary without disabling ELF checks.
 // The init file and VINTF fragment use unique basenames because Soong emits
 // standalone install recipes for the upstream module's original files too.
+// The upstream CAS 1.2 service uses compile_multilib "prefer32"; keep the
+// same multilib so the stock 32-bit binary pairs with its 32-bit variant.
+// Its init and VINTF files also use unique basenames for the same reason.
+cc_prebuilt_binary {
+    name: "android.hardware.cas@1.2-service",
+    prefer: true,
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "prefer32",
+    srcs: ["proprietary/vendor/bin/hw/android.hardware.cas@1.2-service"],
+    shared_libs: [
+        "android.hardware.cas@1.0",
+        "android.hardware.cas@1.1",
+        "android.hardware.cas@1.2",
+        "android.hardware.cas.native@1.0",
+        "android.hidl.memory@1.0",
+        "libbinder",
+        "libhidlbase",
+        "libhidlmemory",
+        "liblog",
+        "libutils",
+        "libc++",
+    ],
+    stl: "none",
+    init_rc: ["vendor.cas-hal-1-2.ki5m.rc"],
+    vintf_fragments: ["android.hardware.cas@1.2-service.ki5m.xml"],
+}
+
 cc_prebuilt_binary {
     name: "android.hardware.biometrics.fingerprint@2.1-service",
     prefer: true,
