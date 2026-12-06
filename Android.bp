@@ -6,18 +6,39 @@
 soong_namespace {
 }
 
-cc_prebuilt_library_shared {
-    name: "libpowerhal_cli_ki5m",
-    stem: "libpowerhal_cli",
-    vendor: true,
-    srcs: ["proprietary/vendor/lib64/libpowerhal_cli.so"],
-}
+// The ELF checker validates every DT_NEEDED against the declared shared
+// libraries. libc, libm and libdl are supplied automatically; all other
+// needed SONAMEs are listed explicitly per binary or library.
 
 cc_prebuilt_library_shared {
     name: "vendor_unisoc_power_v1_ndk_ki5m",
     stem: "vendor.unisoc.hardware.power-V1-ndk_platform",
     vendor: true,
     srcs: ["proprietary/vendor/lib64/vendor.unisoc.hardware.power-V1-ndk_platform.so"],
+    shared_libs: [
+        "libbinder_ndk",
+        "android.hardware.power-V2-ndk_platform",
+        "libc++",
+    ],
+    stl: "none",
+}
+
+cc_prebuilt_library_shared {
+    name: "libpowerhal_cli_ki5m",
+    stem: "libpowerhal_cli",
+    vendor: true,
+    srcs: ["proprietary/vendor/lib64/libpowerhal_cli.so"],
+    shared_libs: [
+        "liblog",
+        "libutils",
+        "libcutils",
+        "libbinder",
+        "libbinder_ndk",
+        "android.hardware.power-V2-ndk_platform",
+        "vendor_unisoc_power_v1_ndk_ki5m",
+        "libc++",
+    ],
+    stl: "none",
 }
 
 cc_prebuilt_library_shared {
@@ -25,6 +46,14 @@ cc_prebuilt_library_shared {
     stem: "libsl_fp_impl",
     vendor: true,
     srcs: ["proprietary/vendor/lib64/libsl_fp_impl.so"],
+    shared_libs: [
+        "libcutils",
+        "liblog",
+        "libutils",
+        "libion",
+        "libc++",
+    ],
+    stl: "none",
 }
 
 cc_prebuilt_library_shared {
@@ -33,7 +62,14 @@ cc_prebuilt_library_shared {
     vendor: true,
     relative_install_path: "hw",
     srcs: ["proprietary/vendor/lib64/hw/fingerprint.silead.default.so"],
-    shared_libs: ["libsl_fp_impl_ki5m"],
+    shared_libs: [
+        "liblog",
+        "libutils",
+        "libhardware",
+        "libsl_fp_impl_ki5m",
+        "libc++",
+    ],
+    stl: "none",
 }
 
 // Same logical name as the upstream HIDL 2.1 service so the prebuilt pairs
@@ -47,9 +83,16 @@ cc_prebuilt_binary {
     relative_install_path: "hw",
     srcs: ["proprietary/vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service"],
     shared_libs: [
+        "libcutils",
+        "liblog",
+        "libhidlbase",
+        "libhardware",
+        "libutils",
         "libpowerhal_cli_ki5m",
-        "vendor_unisoc_power_v1_ndk_ki5m",
+        "android.hardware.biometrics.fingerprint@2.1",
+        "libc++",
     ],
+    stl: "none",
     init_rc: ["vendor.fps_hal.ki5m.rc"],
     vintf_fragments: ["android.hardware.biometrics.fingerprint@2.1-service.ki5m.xml"],
 }
